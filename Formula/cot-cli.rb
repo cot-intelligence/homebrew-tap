@@ -1,28 +1,28 @@
 class CotCli < Formula
   desc "Find what to improve in how you use your coding agent, and fix it"
   homepage "https://cot.run/"
-  version "0.2.0"
+  version "0.2.2"
   license "AGPL-3.0-only"
 
   on_macos do
     on_arm do
-      url "https://github.com/cot-intelligence/cli/releases/download/v0.2.0/cot-cli_0.2.0_darwin_arm64.tar.gz"
-      sha256 "d32282cc3c48bf45c8ab394d5114feaf3a210f55e84a1c1ef20a38aa75a7966e"
+      url "https://github.com/cot-intelligence/cli/releases/download/v0.2.2/cot-cli_0.2.2_darwin_arm64.tar.gz"
+      sha256 "96acf323fcfd409888371d51f92260389414fceef838b3734ff9a8bf1abd2845"
     end
     on_intel do
-      url "https://github.com/cot-intelligence/cli/releases/download/v0.2.0/cot-cli_0.2.0_darwin_amd64.tar.gz"
-      sha256 "e1ba1962c752b5bfdd4a7bb323be738ee3c9caaf10dea1db3f12888be0b037d3"
+      url "https://github.com/cot-intelligence/cli/releases/download/v0.2.2/cot-cli_0.2.2_darwin_amd64.tar.gz"
+      sha256 "015eed07bcf96048dce7cf8c51fa48a90a788456f04e1ca7785408d9dc096898"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/cot-intelligence/cli/releases/download/v0.2.0/cot-cli_0.2.0_linux_arm64.tar.gz"
-      sha256 "7dafbea56ba3a2ebdc2f25fb12c264c58b8db9081ee6798a715b150195a73cd0"
+      url "https://github.com/cot-intelligence/cli/releases/download/v0.2.2/cot-cli_0.2.2_linux_arm64.tar.gz"
+      sha256 "c66482a26f173ef6396fbf03f559b49a64fc932b36806026167d01a3d3fd6d5b"
     end
     on_intel do
-      url "https://github.com/cot-intelligence/cli/releases/download/v0.2.0/cot-cli_0.2.0_linux_amd64.tar.gz"
-      sha256 "a7381ba34a9dc6ea53e0b72437915a4c8f2151585b8faf1c03598416a4ebe35c"
+      url "https://github.com/cot-intelligence/cli/releases/download/v0.2.2/cot-cli_0.2.2_linux_amd64.tar.gz"
+      sha256 "a00a2e806efbd0ee1ca95a15ca55dc4573201d7d2712304618257f0cb4e262c6"
     end
   end
 
@@ -38,7 +38,7 @@ class CotCli < Formula
 
     <<~EOS
       You have the cot app too. If `cot` shows a list of the app's commands
-      instead of the CLI, update the app, or run:
+      instead of the CLI, run this once. It offers to fix that with one key:
         cot-cli
     EOS
   end

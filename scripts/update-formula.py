@@ -37,7 +37,7 @@ TAIL = '''
 
     <<~EOS
       You have the cot app too. If `cot` shows a list of the app's commands
-      instead of the CLI, update the app, or run:
+      instead of the CLI, run this once. It offers to fix that with one key:
         cot-cli
     EOS
   end
