@@ -3,9 +3,10 @@
 | | Install | |
 |---|---|---|
 | **cot** | `brew install --cask cot-intelligence/tap/cot` | The Mac app |
-| **cot lite** | `brew install cot-intelligence/tap/cot-lite` | A command for the terminal, on macOS and Linux |
+| **cot CLI** | `brew install cot-intelligence/tap/cot-cli` | A command for the terminal, on macOS and Linux |
 
-You can have both. Their commands are `cot` and `cot-lite`.
+You can have both. Both have a command called `cot`: the CLI passes the app's
+commands on to the app. If the app's comes first on your `PATH`, run `cot-cli`.
 
 ## cot
 
@@ -33,22 +34,22 @@ brew update
 brew upgrade --cask cot-intelligence/tap/cot
 ```
 
-## cot lite
+## cot CLI
 
-[cot lite](https://github.com/cot-intelligence/cli) finds what to improve in how you use Claude Code, and fixes it with one key.
+[cot CLI](https://github.com/cot-intelligence/cli) finds what to improve in how you use Claude Code, and fixes it with one key.
 
 ```sh
-brew install cot-intelligence/tap/cot-lite
-cot-lite
+brew install cot-intelligence/tap/cot-cli
+cot
 ```
 
-Update it with `brew upgrade cot-lite`.
+Update it with `brew upgrade cot-cli`.
 
 ## Maintaining the tap
 
-The **Update cot-lite formula** workflow does for `cot-intelligence/cli` what the
+The **Update cot-cli formula** workflow does for `cot-intelligence/cli` what the
 next one does for the app: it checks all four downloads and pushes a
-`release/cot-lite-vX.Y.Z` branch to review and merge. By hand, run
+`release/cot-cli-vX.Y.Z` branch to review and merge. By hand, run
 `python3 scripts/update-formula.py --version X.Y.Z`.
 
 The **Update cot cask** workflow checks the latest published stable release of

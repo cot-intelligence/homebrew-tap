@@ -12,14 +12,14 @@ spec = importlib.util.spec_from_file_location("update_formula", Path(__file__).w
 updater = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(updater)
 
-NAMES = [f"cot-lite_0.2.0_{system}.tar.gz" for system in ("darwin_arm64", "darwin_amd64", "linux_arm64", "linux_amd64")]
+NAMES = [f"cot-cli_0.2.0_{system}.tar.gz" for system in ("darwin_arm64", "darwin_amd64", "linux_arm64", "linux_amd64")]
 
 
 class UpdateFormulaTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.formula = Path(self.temp.name) / "Formula/cot-lite.rb"
+        self.formula = Path(self.temp.name) / "Formula/cot-cli.rb"
         base = f"https://github.com/{updater.REPO}/releases/download/v0.2.0/"
         self.files = {base + name: name.encode() for name in NAMES}
         self.release = {
@@ -56,7 +56,7 @@ class UpdateFormulaTests(unittest.TestCase):
             "linux_amd64": text.split("on_linux")[1].split("on_intel")[1],
         }
         for system, block in blocks.items():
-            name = f"cot-lite_0.2.0_{system}.tar.gz"
+            name = f"cot-cli_0.2.0_{system}.tar.gz"
             self.assertIn(f"/v0.2.0/{name}", block)
             self.assertIn(hashlib.sha256(name.encode()).hexdigest(), block)
 

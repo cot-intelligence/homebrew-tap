@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the cot-lite formula for a published release, checking its downloads."""
+"""Write the cot-cli formula for a published release, checking its downloads."""
 
 import argparse
 import hashlib
@@ -12,12 +12,12 @@ from urllib.request import Request, urlopen
 
 
 REPO = "cot-intelligence/cli"
-FORMULA = Path(__file__).resolve().parents[1] / "Formula/cot-lite.rb"
+FORMULA = Path(__file__).resolve().parents[1] / "Formula/cot-cli.rb"
 VERSION = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+")
 SYSTEMS = {"macos": "darwin", "linux": "linux"}
 PROCESSORS = {"arm": "arm64", "intel": "amd64"}
 
-HEAD = '''class CotLite < Formula
+HEAD = '''class CotCli < Formula
   desc "Find what to improve in how you use your coding agent, and fix it"
   homepage "https://cot.run/"
   version "{version}"
@@ -26,12 +26,14 @@ HEAD = '''class CotLite < Formula
 
 TAIL = '''
   def install
-    bin.install "cot-lite"
-    generate_completions_from_executable(bin/"cot-lite", "completion")
+    bin.install "cot"
+    # Another name, for people whose `cot` is the full app's.
+    bin.install_symlink "cot" => "cot-cli"
+    generate_completions_from_executable(bin/"cot", "completion")
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/cot-lite version")
+    assert_match version.to_s, shell_output("#{bin}/cot version")
   end
 end
 '''
@@ -87,7 +89,7 @@ def update(release, path=FORMULA):
     for system, goos in SYSTEMS.items():
         text += f"\n  on_{system} do\n"
         for processor, goarch in PROCESSORS.items():
-            url, sha256 = verified_download(release, f"cot-lite_{version}_{goos}_{goarch}.tar.gz")
+            url, sha256 = verified_download(release, f"cot-cli_{version}_{goos}_{goarch}.tar.gz")
             text += f'    on_{processor} do\n      url "{url}"\n      sha256 "{sha256}"\n    end\n'
         text += "  end\n"
     path.parent.mkdir(exist_ok=True)

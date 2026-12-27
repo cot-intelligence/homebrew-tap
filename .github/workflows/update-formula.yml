@@ -1,4 +1,4 @@
-name: Update cot-lite formula
+name: Update cot-cli formula
 
 on:
   schedule:
@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: update-cot-lite-formula
+  group: update-cot-cli-formula
   cancel-in-progress: false
 
 jobs:
@@ -50,14 +50,14 @@ jobs:
             echo "Formula already matches the published release, or there is none yet."
             exit 0
           fi
-          branch="release/cot-lite-v${VERSION}"
+          branch="release/cot-cli-v${VERSION}"
           remote=$(git ls-remote --heads origin "${branch}")
           if [ -z "${remote}" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git switch -c "${branch}"
-            git add Formula/cot-lite.rb
-            git commit -m "chore(formula): update cot-lite to ${VERSION}"
+            git add Formula/cot-cli.rb
+            git commit -m "chore(formula): update cot-cli to ${VERSION}"
             git push origin "${branch}"
           fi
-          printf '### cot-lite v%s is ready for review\n\nThe downloads match the published release SHA-256 and size.\n\n[Review and open a PR](https://github.com/%s/compare/main...%s?expand=1). Merge it to publish the Homebrew update.\n' "${VERSION}" "${TAP_REPO}" "${branch}" >> "${GITHUB_STEP_SUMMARY}"
+          printf '### cot-cli v%s is ready for review\n\nThe downloads match the published release SHA-256 and size.\n\n[Review and open a PR](https://github.com/%s/compare/main...%s?expand=1). Merge it to publish the Homebrew update.\n' "${VERSION}" "${TAP_REPO}" "${branch}" >> "${GITHUB_STEP_SUMMARY}"
