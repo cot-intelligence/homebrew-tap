@@ -33,6 +33,16 @@ class CotCli < Formula
     generate_completions_from_executable(bin/"cot", "completion")
   end
 
+  def caveats
+    return unless File.exist?("#{Dir.home}/.cot/bin/cot")
+
+    <<~EOS
+      You have the cot app too. If `cot` shows a list of the app's commands
+      instead of the CLI, update the app, or run:
+        cot-cli
+    EOS
+  end
+
   test do
     assert_match version.to_s, shell_output("#{bin}/cot version")
   end
