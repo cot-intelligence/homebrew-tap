@@ -1,5 +1,14 @@
 # cot Homebrew tap
 
+| | Install | |
+|---|---|---|
+| **cot** | `brew install --cask cot-intelligence/tap/cot` | The Mac app |
+| **cot lite** | `brew install cot-intelligence/tap/cot-lite` | A command for the terminal, on macOS and Linux |
+
+You can have both. Their commands are `cot` and `cot-lite`.
+
+## cot
+
 Install [cot](https://cot.run), a Mac app for self-hosted observability of AI coding agents:
 
 ```sh
@@ -15,7 +24,7 @@ The current builds are ad-hoc signed and are not notarized. macOS Gatekeeper may
 require approval in System Settings > Privacy & Security on first launch.
 Homebrew does not bypass Gatekeeper.
 
-## Updates
+### Updates
 
 cot has an in-app updater. You can also explicitly upgrade through Homebrew:
 
@@ -24,7 +33,23 @@ brew update
 brew upgrade --cask cot-intelligence/tap/cot
 ```
 
+## cot lite
+
+[cot lite](https://github.com/cot-intelligence/cli) finds what to improve in how you use Claude Code, and fixes it with one key.
+
+```sh
+brew install cot-intelligence/tap/cot-lite
+cot-lite
+```
+
+Update it with `brew upgrade cot-lite`.
+
 ## Maintaining the tap
+
+The **Update cot-lite formula** workflow does for `cot-intelligence/cli` what the
+next one does for the app: it checks all four downloads and pushes a
+`release/cot-lite-vX.Y.Z` branch to review and merge. By hand, run
+`python3 scripts/update-formula.py --version X.Y.Z`.
 
 The **Update cot cask** workflow checks the latest published stable release of
 `cot-intelligence/cot` every 30 minutes. GitHub can delay scheduled runs. You can
