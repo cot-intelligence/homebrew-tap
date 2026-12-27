@@ -1,28 +1,28 @@
 class CotCli < Formula
   desc "Find what to improve in how you use your coding agent, and fix it"
   homepage "https://cot.run/"
-  version "0.2.2"
+  version "0.3.0"
   license "AGPL-3.0-only"
 
   on_macos do
     on_arm do
-      url "https://github.com/cot-intelligence/cli/releases/download/v0.2.2/cot-cli_0.2.2_darwin_arm64.tar.gz"
-      sha256 "96acf323fcfd409888371d51f92260389414fceef838b3734ff9a8bf1abd2845"
+      url "https://github.com/cot-intelligence/cli/releases/download/v0.3.0/cot-cli_0.3.0_darwin_arm64.tar.gz"
+      sha256 "c429327928627b60487cbfab89039cd21b173bf1ea8a3a199637d59148b69e40"
     end
     on_intel do
-      url "https://github.com/cot-intelligence/cli/releases/download/v0.2.2/cot-cli_0.2.2_darwin_amd64.tar.gz"
-      sha256 "015eed07bcf96048dce7cf8c51fa48a90a788456f04e1ca7785408d9dc096898"
+      url "https://github.com/cot-intelligence/cli/releases/download/v0.3.0/cot-cli_0.3.0_darwin_amd64.tar.gz"
+      sha256 "3afa4d24a82b78316ae894f8cfe28ffb49d91cb256b6f4131b50d0f44c529fc4"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/cot-intelligence/cli/releases/download/v0.2.2/cot-cli_0.2.2_linux_arm64.tar.gz"
-      sha256 "c66482a26f173ef6396fbf03f559b49a64fc932b36806026167d01a3d3fd6d5b"
+      url "https://github.com/cot-intelligence/cli/releases/download/v0.3.0/cot-cli_0.3.0_linux_arm64.tar.gz"
+      sha256 "33a115cb5252f126a0ddcacad6000b6cb61d1edcc007f9d2eb2b56f021fd98a2"
     end
     on_intel do
-      url "https://github.com/cot-intelligence/cli/releases/download/v0.2.2/cot-cli_0.2.2_linux_amd64.tar.gz"
-      sha256 "a00a2e806efbd0ee1ca95a15ca55dc4573201d7d2712304618257f0cb4e262c6"
+      url "https://github.com/cot-intelligence/cli/releases/download/v0.3.0/cot-cli_0.3.0_linux_amd64.tar.gz"
+      sha256 "93aa41f1115e3836bdf95d3b2bd4812d4603b298b91b866f32185fbb9f999583"
     end
   end
 
