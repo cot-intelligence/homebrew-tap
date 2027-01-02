@@ -20,7 +20,7 @@ class UpdateFormulaTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.formula = Path(self.temp.name) / "Formula/cot-cli.rb"
-        base = f"https://github.com/{updater.REPO}/releases/download/v0.2.0/"
+        base = f"https://github.com/cot-intelligence/cli/releases/download/v0.2.0/"
         self.files = {base + name: name.encode() for name in NAMES}
         self.release = {
             "tag_name": "v0.2.0",
@@ -37,7 +37,7 @@ class UpdateFormulaTests(unittest.TestCase):
 
     def update(self, release=None):
         with patch.object(updater, "urlopen", side_effect=lambda url, timeout: io.BytesIO(self.files[url])):
-            updater.update(release or self.release, self.formula)
+            updater.update(release or self.release, path=self.formula)
 
     def rejected(self, release=None):
         before = self.formula.read_text() if self.formula.exists() else None
@@ -80,6 +80,27 @@ class UpdateFormulaTests(unittest.TestCase):
         self.update()
         self.formula.write_text(self.formula.read_text().replace('version "0.2.0"', 'version "0.10.0"'))
         self.rejected()
+
+    def test_published_formula_keeps_its_text(self):
+        published = Path(__file__).resolve().parents[1] / "Formula/cot-cli.rb"
+        self.assertTrue(published.read_text().endswith(updater.PACKAGES["cot-cli"]["tail"]))
+
+    def test_safe_is_for_macos_only(self):
+        names = [f"cot-safe_0.1.0_darwin_{arch}.tar.gz" for arch in ("arm64", "amd64")]
+        base = "https://github.com/cot-intelligence/safe/releases/download/v0.1.0/"
+        self.files = {base + name: name.encode() for name in names}
+        release = {**self.release, "tag_name": "v0.1.0", "assets": [{
+            "name": name, "state": "uploaded", "browser_download_url": base + name,
+            "digest": "sha256:" + hashlib.sha256(name.encode()).hexdigest(), "size": len(name),
+        } for name in names]}
+        with patch.object(updater, "urlopen", side_effect=lambda url, timeout: io.BytesIO(self.files[url])):
+            updater.update(release, "cot-safe", self.formula)
+        text = self.formula.read_text()
+        self.assertIn("class CotSafe < Formula", text)
+        self.assertIn("depends_on :macos", text)
+        self.assertNotIn("on_linux", text)
+        for name in names:
+            self.assertIn(base + name, text)
 
 
 if __name__ == "__main__":

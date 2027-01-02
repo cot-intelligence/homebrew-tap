@@ -4,8 +4,9 @@
 |---|---|---|
 | **cot** | `brew install --cask cot-intelligence/tap/cot` | The Mac app |
 | **cot CLI** | `brew install cot-intelligence/tap/cot-cli` | A command for the terminal, on macOS and Linux |
+| **cot Safe** | `brew install cot-intelligence/tap/cot-safe` | A command that finds the credentials on your Mac |
 
-You can have both. Both have a command called `cot`: the CLI passes the app's
+You can have both cot and the cot CLI. Both have a command called `cot`: the CLI passes the app's
 commands on to the app. If the app's comes first on your `PATH`, run `cot-cli`.
 
 ## cot
@@ -45,12 +46,24 @@ cot
 
 Update it with `brew upgrade cot-cli`.
 
+## cot Safe
+
+[Safe by COT](https://github.com/cot-intelligence/safe) finds the credentials on your Mac and shows how they are stored. It does not protect them.
+
+```sh
+brew install cot-intelligence/tap/cot-safe
+safe discover
+```
+
+Update it with `brew upgrade cot-safe`.
+
 ## Maintaining the tap
 
-The **Update cot-cli formula** workflow does for `cot-intelligence/cli` what the
-next one does for the app: it checks all four downloads and pushes a
-`release/cot-cli-vX.Y.Z` branch to review and merge. By hand, run
-`python3 scripts/update-formula.py --version X.Y.Z`.
+The **Update formulas** workflow does for `cot-intelligence/cli` and
+`cot-intelligence/safe` what the next one does for the app: it checks all
+downloads and pushes a `release/cot-cli-vX.Y.Z` or `release/cot-safe-vX.Y.Z`
+branch to review and merge. By hand, run
+`python3 scripts/update-formula.py --package cot-safe --version X.Y.Z`.
 
 The **Update cot cask** workflow checks the latest published stable release of
 `cot-intelligence/cot` every 30 minutes. GitHub can delay scheduled runs. You can
