@@ -73,6 +73,7 @@ PACKAGES = {
         "desc": "Find what to improve in how you use your coding agent, and fix it",
         "homepage": "https://cot.run/",
         "systems": ["macos", "linux"],
+        "processors": ["arm", "intel"],
         "tail": COT_CLI_TAIL,
     },
     "cot-safe": {
@@ -81,6 +82,7 @@ PACKAGES = {
         "desc": "Find the credentials on your Mac and see how they are stored",
         "homepage": "https://github.com/cot-intelligence/safe",
         "systems": ["macos"],
+        "processors": ["arm"],
         "tail": COT_SAFE_TAIL,
     },
 }
@@ -136,11 +138,15 @@ def update(release, package="cot-cli", path=None):
 
     text = HEAD.format(version=version, name=about["name"], desc=about["desc"], homepage=about["homepage"])
     if "linux" not in about["systems"]:
-        text += "\n  depends_on :macos\n"
+        text += "\n"
+        if "intel" not in about["processors"]:
+            text += "  depends_on arch: :arm64\n"
+        text += "  depends_on :macos\n"
     for system in about["systems"]:
         text += f"\n  on_{system} do\n"
-        for processor, goarch in PROCESSORS.items():
-            url, sha256 = verified_download(about["repo"], release, f"{package}_{version}_{SYSTEMS[system]}_{goarch}.tar.gz")
+        for processor in about["processors"]:
+            name = f"{package}_{version}_{SYSTEMS[system]}_{PROCESSORS[processor]}.tar.gz"
+            url, sha256 = verified_download(about["repo"], release, name)
             text += f'    on_{processor} do\n      url "{url}"\n      sha256 "{sha256}"\n    end\n'
         text += "  end\n"
     path.parent.mkdir(exist_ok=True)

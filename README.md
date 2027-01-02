@@ -4,7 +4,7 @@
 |---|---|---|
 | **cot** | `brew install --cask cot-intelligence/tap/cot` | The Mac app |
 | **cot CLI** | `brew install cot-intelligence/tap/cot-cli` | A command for the terminal, on macOS and Linux |
-| **cot Safe** | `brew install cot-intelligence/tap/cot-safe` | A command that finds the credentials on your Mac |
+| **cot Safe** | `brew install cot-intelligence/tap/cot-safe` | A command that finds the credentials on your Mac, for Apple silicon |
 
 You can have both cot and the cot CLI. Both have a command called `cot`: the CLI passes the app's
 commands on to the app. If the app's comes first on your `PATH`, run `cot-cli`.
@@ -48,7 +48,7 @@ Update it with `brew upgrade cot-cli`.
 
 ## cot Safe
 
-[Safe by COT](https://github.com/cot-intelligence/safe) finds the credentials on your Mac and shows how they are stored. It does not protect them.
+[Safe by COT](https://github.com/cot-intelligence/safe) finds the credentials on your Mac and shows how they are stored. It does not protect them. Apple silicon only.
 
 ```sh
 brew install cot-intelligence/tap/cot-safe
